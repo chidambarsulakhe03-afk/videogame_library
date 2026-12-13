@@ -23,6 +23,11 @@ public final class DBConnection {
     }
 
     public Connection getConnection() throws SQLException {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException exception) {
+            throw new SQLException("MySQL Connector/J is missing from the application.", exception);
+        }
         return DriverManager.getConnection(url, username, password);
     }
 
