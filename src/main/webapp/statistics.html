@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <title>Statistics · Pixel Archive</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="statistics">
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark">P</span><span>PIXEL<span class="brand-muted">ARCHIVE</span></span></a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="nav-link" href="index.html"><span>◫</span> Dashboard</a>
+            <a class="nav-link" href="games.html"><span>▣</span> Game library</a>
+            <a class="nav-link" href="players.html"><span>♙</span> Players</a>
+            <a class="nav-link" href="sessions.html"><span>◷</span> Play sessions</a>
+            <a class="nav-link active" href="statistics.html"><span>▥</span> Statistics</a>
+        </nav>
+        <div class="sidebar-footer"><span class="status-dot"></span> JDBC · MySQL</div>
+    </aside>
+    <main class="main-panel">
+        <header class="topbar"><div><p class="eyebrow">THE NUMBERS BEHIND YOUR PLAY</p><h1>Statistics</h1></div><a class="button button-quiet" href="sessions.html">View sessions</a></header>
+        <div id="loading" class="loading" hidden><span class="spinner"></span> Loading statistics…</div>
+        <section id="page-content" class="page-content">
+            <div id="statistics-summary" class="stat-grid"></div>
+            <section class="panel player-stat-panel">
+                <div class="panel-heading"><div><p class="eyebrow">PLAYER BREAKDOWN</p><h2>Individual history</h2></div><label class="filter-label">Select player<select id="statistics-player"><option value="">Choose a player</option></select></label></div>
+                <div id="player-statistics" class="empty-state">Choose a player to view playtime and session history.</div>
+            </section>
+            <section class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">PLAYTIME LEADERS</p><h2>Most played games</h2></div></div>
+                <div id="statistics-most-played" class="ranked-list"></div>
+            </section>
+        </section>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <title>Dashboard · Pixel Archive</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="dashboard">
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark">P</span><span>PIXEL<span class="brand-muted">ARCHIVE</span></span></a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="nav-link active" href="index.html"><span>◫</span> Dashboard</a>
+            <a class="nav-link" href="games.html"><span>▣</span> Game library</a>
+            <a class="nav-link" href="players.html"><span>♙</span> Players</a>
+            <a class="nav-link" href="sessions.html"><span>◷</span> Play sessions</a>
+            <a class="nav-link" href="statistics.html"><span>▥</span> Statistics</a>
+        </nav>
+        <div class="sidebar-footer"><span class="status-dot"></span> JDBC · MySQL</div>
+    </aside>
+    <main class="main-panel">
+        <header class="topbar"><div><p class="eyebrow">YOUR COLLECTION</p><h1>Dashboard</h1></div><a class="button button-primary" href="games.html">＋ Add a game</a></header>
+        <div id="loading" class="loading" hidden><span class="spinner"></span> Loading live library data…</div>
+        <section id="page-content" class="page-content" aria-live="polite">
+            <div class="stat-grid" id="dashboard-stats"></div>
+            <div class="dashboard-grid">
+                <section class="panel activity-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">LAST 7 DAYS</p><h2>Gaming activity</h2></div><span class="muted">Session hours</span></div>
+                    <div id="activity-chart" class="activity-chart"></div>
+                </section>
+                <section class="panel status-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h2>Collection status</h2></div></div>
+                    <div id="status-summary" class="status-summary"></div>
+                    <a class="text-link" href="statistics.html">View statistics <span>→</span></a>
+                </section>
+                <section class="panel wide-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">FRESH PICKS</p><h2>Recently added</h2></div><a class="text-link" href="games.html">All games →</a></div>
+                    <div id="recent-games" class="compact-game-list"></div>
+                </section>
+                <section class="panel wide-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">MOST PLAYED</p><h2>Top games</h2></div><a class="text-link" href="sessions.html">Sessions →</a></div>
+                    <div id="most-played" class="ranked-list"></div>
+                </section>
+            </div>
+        </section>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+</div>
+</body>
+</html>

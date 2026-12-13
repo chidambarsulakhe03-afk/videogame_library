@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <title>Players · Pixel Archive</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="players">
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark">P</span><span>PIXEL<span class="brand-muted">ARCHIVE</span></span></a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="nav-link" href="index.html"><span>◫</span> Dashboard</a>
+            <a class="nav-link" href="games.html"><span>▣</span> Game library</a>
+            <a class="nav-link active" href="players.html"><span>♙</span> Players</a>
+            <a class="nav-link" href="sessions.html"><span>◷</span> Play sessions</a>
+            <a class="nav-link" href="statistics.html"><span>▥</span> Statistics</a>
+        </nav>
+        <div class="sidebar-footer"><span class="status-dot"></span> JDBC · MySQL</div>
+    </aside>
+    <main class="main-panel">
+        <header class="topbar"><div><p class="eyebrow">PEOPLE IN YOUR LIBRARY</p><h1>Players</h1></div><button class="button button-primary" data-action="player-create">＋ Add player</button></header>
+        <div id="loading" class="loading" hidden><span class="spinner"></span> Loading players…</div>
+        <section id="page-content" class="page-content">
+            <div class="toolbar panel">
+                <label class="search-box"><span>⌕</span><input id="player-search" type="search" placeholder="Search players by name…" autocomplete="off"></label>
+                <span id="player-count" class="muted"></span>
+            </div>
+            <div id="player-list" class="player-grid"></div>
+        </section>
+        <dialog id="player-dialog" class="modal">
+            <form id="player-form" data-form="player">
+                <div class="modal-heading"><div><p class="eyebrow">PLAYER PROFILE</p><h2 id="player-dialog-title">Add a player</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="Close dialog">×</button></div>
+                <div class="form-grid single-column">
+                    <label>Player name<input name="playerName" maxlength="120" required></label>
+                    <label>Email address<input name="email" type="email" maxlength="254" required></label>
+                </div>
+                <div class="modal-actions"><button type="button" class="button button-quiet" data-action="close-dialog">Cancel</button><button type="submit" class="button button-primary">Save player</button></div>
+            </form>
+        </dialog>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+</div>
+</body>
+</html>

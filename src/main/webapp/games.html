@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <title>Game library · Pixel Archive</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="games">
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark">P</span><span>PIXEL<span class="brand-muted">ARCHIVE</span></span></a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="nav-link" href="index.html"><span>◫</span> Dashboard</a>
+            <a class="nav-link active" href="games.html"><span>▣</span> Game library</a>
+            <a class="nav-link" href="players.html"><span>♙</span> Players</a>
+            <a class="nav-link" href="sessions.html"><span>◷</span> Play sessions</a>
+            <a class="nav-link" href="statistics.html"><span>▥</span> Statistics</a>
+        </nav>
+        <div class="sidebar-footer"><span class="status-dot"></span> JDBC · MySQL</div>
+    </aside>
+    <main class="main-panel">
+        <header class="topbar"><div><p class="eyebrow">MANAGE YOUR COLLECTION</p><h1>Game library</h1></div><button class="button button-primary" data-action="game-create">＋ Add game</button></header>
+        <div id="loading" class="loading" hidden><span class="spinner"></span> Loading games…</div>
+        <section id="page-content" class="page-content">
+            <div class="toolbar panel">
+                <label class="search-box"><span>⌕</span><input id="game-search" type="search" placeholder="Search game titles…" autocomplete="off"></label>
+                <select id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option></select>
+                <select id="platform-filter" aria-label="Filter by platform"><option value="">All platforms</option></select>
+                <select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option value="NOT_STARTED">Not started</option><option value="PLAYING">Playing</option><option value="COMPLETED">Completed</option><option value="ON_HOLD">On hold</option></select>
+            </div>
+            <div id="game-grid" class="game-grid"></div>
+        </section>
+        <dialog id="game-dialog" class="modal">
+            <form id="game-form" data-form="game">
+                <div class="modal-heading"><div><p class="eyebrow">LIBRARY ENTRY</p><h2 id="game-dialog-title">Add a game</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="Close dialog">×</button></div>
+                <div class="form-grid">
+                    <label class="full-field">Game title<input name="title" maxlength="150" required></label>
+                    <label>Genre<input name="genre" maxlength="80" required></label>
+                    <label>Platform<input name="platform" maxlength="80" required></label>
+                    <label>Developer<input name="developer" maxlength="120" required></label>
+                    <label>Release year<input name="releaseYear" type="number" min="1950" max="2100" required></label>
+                    <label>Status<select name="status" required><option value="NOT_STARTED">Not started</option><option value="PLAYING">Playing</option><option value="COMPLETED">Completed</option><option value="ON_HOLD">On hold</option></select></label>
+                    <label>Rating <span class="muted">(optional)</span><input name="rating" type="number" min="1" max="10" step="0.1" placeholder="1–10"></label>
+                </div>
+                <div class="modal-actions"><button type="button" class="button button-quiet" data-action="close-dialog">Cancel</button><button type="submit" class="button button-primary">Save game</button></div>
+            </form>
+        </dialog>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+</div>
+</body>
+</html>

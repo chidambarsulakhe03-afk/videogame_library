@@ -1,9 +1,8 @@
-package com.videogamelibrary.repository;
+package com.videogamelibrary.dao;
 
-import com.videogamelibrary.db.Database;
+import com.videogamelibrary.database.DBConnection;
 import com.videogamelibrary.model.Game;
 import com.videogamelibrary.model.GameStatus;
-import com.videogamelibrary.model.Validation;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
@@ -14,11 +13,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public final class GameRepository {
+public final class GameDAO {
     private static final String COLUMNS = "game_id, title, genre, platform, developer, release_year, status, rating";
-    private final Database database;
+    private final DBConnection database;
 
-    public GameRepository(Database database) {
+    public GameDAO(DBConnection database) {
         this.database = database;
     }
 
@@ -39,12 +38,22 @@ public final class GameRepository {
         }
     }
 
-    public List<Game> findAll() throws SQLException {
-        String sql = "SELECT " + COLUMNS + " FROM games ORDER BY title";
+    public List<Game> findAll(String query, String genre, String platform, String status) throws SQLException {
+        StringBuilder sql = new StringBuilder("SELECT ").append(COLUMNS).append(" FROM games WHERE 1 = 1");
+        List<String> parameters = new ArrayList<>();
+        addLikeFilter(sql, parameters, "title", query);
+        addExactFilter(sql, parameters, "genre", genre);
+        addExactFilter(sql, parameters, "platform", platform);
+        addExactFilter(sql, parameters, "status", status);
+        sql.append(" ORDER BY title");
         try (Connection connection = database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet results = statement.executeQuery()) {
+             PreparedStatement statement = connection.prepareStatement(sql.toString())) {
+            for (int i = 0; i < parameters.size(); i++) {
+                statement.setString(i + 1, parameters.get(i));
+            }
+            try (ResultSet results = statement.executeQuery()) {
             return readGames(results);
+            }
         }
     }
 
@@ -55,21 +64,6 @@ public final class GameRepository {
             statement.setInt(1, id);
             try (ResultSet results = statement.executeQuery()) {
                 return results.next() ? Optional.of(readGame(results)) : Optional.empty();
-            }
-        }
-    }
-
-    public List<Game> search(String query) throws SQLException {
-        String sql = "SELECT " + COLUMNS + " FROM games "
-                + "WHERE title LIKE ? OR genre LIKE ? OR platform LIKE ? ORDER BY title";
-        String pattern = "%" + query.trim() + "%";
-        try (Connection connection = database.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, pattern);
-            statement.setString(2, pattern);
-            statement.setString(3, pattern);
-            try (ResultSet results = statement.executeQuery()) {
-                return readGames(results);
             }
         }
     }
@@ -97,17 +91,30 @@ public final class GameRepository {
     private static void bindFields(PreparedStatement statement, String title, String genre, String platform,
                                    String developer, int year, GameStatus status, BigDecimal rating)
             throws SQLException {
-        statement.setString(1, Validation.required(title, "Title", 150));
-        statement.setString(2, Validation.required(genre, "Genre", 80));
-        statement.setString(3, Validation.required(platform, "Platform", 80));
-        statement.setString(4, Validation.required(developer, "Developer", 120));
-        statement.setInt(5, Validation.releaseYear(year));
+        statement.setString(1, title);
+        statement.setString(2, genre);
+        statement.setString(3, platform);
+        statement.setString(4, developer);
+        statement.setInt(5, year);
         statement.setString(6, status.name());
-        BigDecimal validatedRating = Validation.rating(rating);
-        if (validatedRating == null) {
+        if (rating == null) {
             statement.setNull(7, java.sql.Types.DECIMAL);
         } else {
-            statement.setBigDecimal(7, validatedRating);
+            statement.setBigDecimal(7, rating);
+        }
+    }
+
+    private static void addLikeFilter(StringBuilder sql, List<String> parameters, String column, String value) {
+        if (value != null && !value.isBlank()) {
+            sql.append(" AND ").append(column).append(" LIKE ?");
+            parameters.add("%" + value.trim() + "%");
+        }
+    }
+
+    private static void addExactFilter(StringBuilder sql, List<String> parameters, String column, String value) {
+        if (value != null && !value.isBlank()) {
+            sql.append(" AND ").append(column).append(" = ?");
+            parameters.add(value.trim());
         }
     }
 

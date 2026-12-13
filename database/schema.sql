@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS games (
     rating DECIMAL(3, 1) NULL,
     PRIMARY KEY (game_id),
     CONSTRAINT chk_games_release_year CHECK (release_year BETWEEN 1950 AND 2100),
-    CONSTRAINT chk_games_rating CHECK (rating IS NULL OR rating BETWEEN 0 AND 10),
+    CONSTRAINT chk_games_rating CHECK (rating IS NULL OR rating BETWEEN 1 AND 10),
     INDEX idx_games_title (title),
     INDEX idx_games_genre (genre),
     INDEX idx_games_platform (platform)

@@ -28,10 +28,10 @@ public final class Validation {
     }
 
     public static BigDecimal rating(BigDecimal rating) {
-        if (rating != null && (rating.compareTo(BigDecimal.ZERO) < 0
+        if (rating != null && (rating.compareTo(BigDecimal.ONE) < 0
                 || rating.compareTo(BigDecimal.TEN) > 0
                 || rating.stripTrailingZeros().scale() > 1)) {
-            throw new IllegalArgumentException("Rating must be between 0 and 10, with at most one decimal place.");
+            throw new IllegalArgumentException("Rating must be between 1 and 10, with at most one decimal place.");
         }
         return rating;
     }

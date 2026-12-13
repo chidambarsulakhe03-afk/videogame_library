@@ -1,22 +1,22 @@
-package com.videogamelibrary.db;
+package com.videogamelibrary.database;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public final class Database {
+public final class DBConnection {
     private final String url;
     private final String username;
     private final String password;
 
-    public Database() {
+    public DBConnection() {
         this(
-                setting("DB_URL", "jdbc:mysql://localhost:3306/video_game_tracker"),
+                setting("DB_URL", "jdbc:mysql://127.0.0.1:3306/video_game_tracker"),
                 setting("DB_USER", "root"),
                 setting("DB_PASSWORD", ""));
     }
 
-    Database(String url, String username, String password) {
+    DBConnection(String url, String username, String password) {
         this.url = url;
         this.username = username;
         this.password = password;

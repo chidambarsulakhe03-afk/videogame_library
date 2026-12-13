@@ -1,6 +1,6 @@
-package com.videogamelibrary.repository;
+package com.videogamelibrary.dao;
 
-import com.videogamelibrary.db.Database;
+import com.videogamelibrary.database.DBConnection;
 import com.videogamelibrary.model.Player;
 import com.videogamelibrary.model.Validation;
 
@@ -12,10 +12,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public final class PlayerRepository {
-    private final Database database;
+public final class PlayerDAO {
+    private final DBConnection database;
 
-    public PlayerRepository(Database database) {
+    public PlayerDAO(DBConnection database) {
         this.database = database;
     }
 
