@@ -1,4 +1,5 @@
 # Video Game Library Tracker
+Repository: `videogame_library`
 
 A Java 17 console application for managing a MySQL video game library, players, play sessions, and activity statistics.
 
