@@ -34,7 +34,16 @@ $env:DB_PASSWORD = "choose-a-local-password"
 
 ## Build and run
 
-Build the deployable WAR:
+With Node.js, Maven, JDK 17+, and Apache Tomcat 10.1 installed, set `CATALINA_HOME` to your Tomcat directory and start the app from the project root:
+
+```powershell
+$env:CATALINA_HOME = "C:\path\to\apache-tomcat-10.1"
+npm run dev
+```
+
+This builds the WAR, copies it into Tomcat's `webapps` folder, and runs Tomcat in the foreground. Stop it with Ctrl+C. Configure `DB_URL`, `DB_USER`, and `DB_PASSWORD` in the same terminal if needed; the database schema must be set up first.
+
+To build the deployable WAR manually:
 
 ```powershell
 mvn clean package
